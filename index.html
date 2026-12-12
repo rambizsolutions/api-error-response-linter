@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error Response Contract Checker</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Error Response Contract Checker</h1>
+  <p class="sub">Paste error responses (one JSON per block). Checks them against an editable rule set. Runs fully offline.</p>
+</header>
+
+<main class="layout">
+  <section class="panel">
+    <h2>1. Samples</h2>
+    <p class="hint">Separate samples with a line containing only <code>---</code>. Each block must be one JSON value.</p>
+    <textarea id="samples" spellcheck="false" aria-label="Sample error responses"></textarea>
+    <div class="row">
+      <button id="run" type="button" class="primary">Run checks</button>
+      <button id="loadExample" type="button">Load example</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Rules</h2>
+    <div id="rules" class="rules"></div>
+    <div class="row">
+      <button id="resetRules" type="button">Reset rules</button>
+    </div>
+  </section>
+
+  <section class="panel wide">
+    <h2>3. Results</h2>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="panel wide">
+    <h2>4. Suggested normalized shape</h2>
+    <pre id="suggested" class="code"></pre>
+  </section>
+
+  <section class="panel wide">
+    <h2>5. Markdown report</h2>
+    <div class="row">
+      <button id="copyReport" type="button">Copy report</button>
+      <span id="copyStatus" class="hint"></span>
+    </div>
+    <textarea id="report" class="report" spellcheck="false" aria-label="Markdown report"></textarea>
+  </section>
+</main>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
